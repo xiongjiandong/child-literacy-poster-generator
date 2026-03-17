@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童识字小报生成器</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1><i class="fas fa-newspaper"></i> 儿童识字小报生成器</h1>
+            <p class="subtitle">根据主题自动生成儿童识字小报图片，适合5-9岁孩子认字与看图识物</p>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 输入区域 -->
+            <section class="input-section card">
+                <h2><i class="fas fa-edit"></i> 输入小报信息</h2>
+                <div class="form-group">
+                    <label for="theme">主题/场景（如：超市、医院、公园）:</label>
+                    <input type="text" id="theme" placeholder="请输入主题，如：超市">
+                    <div class="theme-suggestions">
+                        <span class="theme-tag" data-theme="超市">超市</span>
+                        <span class="theme-tag" data-theme="医院">医院</span>
+                        <span class="theme-tag" data-theme="公园">公园</span>
+                        <span class="theme-tag" data-theme="学校">学校</span>
+                        <span class="theme-tag" data-theme="动物园">动物园</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="title">小报标题（如：《走进超市》《快乐医院》）:</label>
+                    <input type="text" id="title" placeholder="请输入标题，如：《走进超市》">
+                </div>
+                <button id="generateBtn" class="btn-primary">
+                    <i class="fas fa-magic"></i> 生成小报
+                </button>
+            </section>
+
+            <!-- 词汇展示区域 -->
+            <section class="vocabulary-section card">
+                <h2><i class="fas fa-book"></i> 识字词汇列表</h2>
+                <div class="vocabulary-container">
+                    <div class="vocabulary-category">
+                        <h3><i class="fas fa-user"></i> 核心角色与设施</h3>
+                        <div id="coreVocabulary" class="vocabulary-list">
+                            <p class="placeholder">输入主题后自动显示相关词汇...</p>
+                        </div>
+                    </div>
+                    <div class="vocabulary-category">
+                        <h3><i class="fas fa-box"></i> 常见物品/工具</h3>
+                        <div id="itemsVocabulary" class="vocabulary-list">
+                            <p class="placeholder">输入主题后自动显示相关词汇...</p>
+                        </div>
+                    </div>
+                    <div class="vocabulary-category">
+                        <h3><i class="fas fa-tree"></i> 环境与装饰</h3>
+                        <div id="environmentVocabulary" class="vocabulary-list">
+                            <p class="placeholder">输入主题后自动显示相关词汇...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 提示词预览区域 -->
+            <section class="prompt-section card">
+                <h2><i class="fas fa-scroll"></i> AI提示词预览</h2>
+                <div class="prompt-controls">
+                    <button id="copyPromptBtn" class="btn-secondary">
+                        <i class="fas fa-copy"></i> 复制提示词
+                    </button>
+                    <button id="togglePromptBtn" class="btn-secondary">
+                        <i class="fas fa-eye"></i> 显示/隐藏
+                    </button>
+                </div>
+                <pre id="promptPreview" class="prompt-preview">
+请输入主题和标题以生成提示词...
+                </pre>
+            </section>
+
+            <!-- 生成状态区域 -->
+            <section class="status-section card">
+                <h2><i class="fas fa-spinner"></i> 生成状态</h2>
+                <div id="statusContainer" class="status-container">
+                    <div class="status-placeholder">
+                        <p>点击"生成小报"按钮开始生成儿童识字小报图片</p>
+                    </div>
+                </div>
+                <div id="progressBar" class="progress-bar" style="display: none;">
+                    <div class="progress-fill"></div>
+                </div>
+            </section>
+
+            <!-- 结果展示区域 -->
+            <section class="result-section card">
+                <h2><i class="fas fa-image"></i> 生成结果</h2>
+                <div id="resultContainer" class="result-container">
+                    <div class="result-placeholder">
+                        <i class="fas fa-image result-icon"></i>
+                        <p>生成的儿童识字小报将显示在这里</p>
+                    </div>
+                </div>
+                <div class="result-controls" style="display: none;">
+                    <button id="downloadBtn" class="btn-success">
+                        <i class="fas fa-download"></i> 下载图片
+                    </button>
+                    <button id="regenerateBtn" class="btn-secondary">
+                        <i class="fas fa-redo"></i> 重新生成
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- 底部 -->
+        <footer class="footer">
+            <p>儿童识字小报生成器 &copy; 2026 | 基于Nano Banana Pro AI模型</p>
+            <p class="footer-note">
+                <i class="fas fa-info-circle"></i>
+                提示：生成图片需要联网，请确保网络连接正常
+            </p>
+        </footer>
+    </div>
+
+    <!-- 模态框：API配置指引 -->
+    <div id="apiConfigModal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-key"></i> API配置指引</h3>
+            <p>为了生成儿童识字小报图片，需要配置有效的Nano Banana Pro API密钥。</p>
+
+            <div class="config-steps">
+                <div class="step">
+                    <h4><i class="fas fa-1"></i> 获取API密钥</h4>
+                    <p>访问 <a href="https://kie.ai/api-key" target="_blank">https://kie.ai/api-key</a> 注册并获取API密钥。</p>
+                </div>
+
+                <div class="step">
+                    <h4><i class="fas fa-2"></i> 配置后端API密钥</h4>
+                    <p>打开项目中的 <code>backend/.env</code> 文件，找到以下配置行：</p>
+                    <pre><code>NANO_BANANA_API_KEY=your_api_key_here</code></pre>
+                    <p>将 <code>your_api_key_here</code> 替换为您的真实API密钥。</p>
+                </div>
+
+                <div class="step">
+                    <h4><i class="fas fa-3"></i> 重启后端服务</h4>
+                    <p>保存文件后，需要重启后端服务使配置生效。</p>
+                </div>
+
+                <div class="step">
+                    <h4><i class="fas fa-4"></i> 检查API密钥状态</h4>
+                    <p>确保您的API密钥有足够的余额和正确的权限。</p>
+                </div>
+            </div>
+
+            <div class="modal-buttons">
+                <button id="closeApiModalBtn" class="btn-primary">我明白了</button>
+            </div>
+
+            <p class="modal-note">
+                <i class="fas fa-lightbulb"></i>
+                常见问题：如果遇到"余额不足"错误，请访问 <a href="https://kie.ai" target="_blank">https://kie.ai</a> 充值。
+            </p>
+        </div>
+    </div>
+
+    <!-- 加载动画 -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>正在生成儿童识字小报...</p>
+            <p class="loading-subtext">这可能需要1-2分钟，请耐心等待</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
